@@ -1,0 +1,26 @@
+{
+  "name": "breathbound-web-stream",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Breathbound frame-streaming prototype: browser camera -> WebSocket JPEG frames -> SmartSpectra Node SDK custom input on Linux x64.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "agent": "node agent.js",
+    "build-worker": "node build-worker.js",
+    "check": "node --check server.js && node --check agent.js && node --check agent-supabase.js && node --check build-worker.js && node --check lib/session.js && node --check lib/frame-pipeline.js && node --check lib/make-session.js && node --check public/client.js && node --check test/pipeline.test.js && node --check test/relay.test.js && node --check site/breathbound.src.js && node --check site/breathbound.js && node --check site/breathbound-game.js",
+    "test": "node --test test/pipeline.test.js test/relay.test.js",
+    "agent-supabase": "node agent-supabase.js",
+    "build-client": "npx -y esbuild site/breathbound.src.js --bundle --platform=browser --format=iife --minify --outfile=site/breathbound.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "https-proxy-agent": "^9.1.0",
+    "jpeg-js": "^0.4.4",
+    "mqtt": "^5.18.1",
+    "ws": "^8.18.0"
+  }
+}

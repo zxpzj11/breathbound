@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breathbound — breathing-powered focus game</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <h1>Breathbound</h1>
+  <p class="sub">A breathing-powered focus game and 2-minute reset, measured live
+  with the Presage SmartSpectra SDK. Not a medical device; the calm bands are
+  game targets, not health advice.</p>
+
+  <section id="consentBox" class="card">
+    <h2>Before you start — camera &amp; data</h2>
+    <ul>
+      <li>Your camera opens only after you tick consent and press Start.</li>
+      <li><strong>Camera frames are sent over the network to the Breathbound
+      server</strong>, where the SmartSpectra SDK measures breathing and
+      pulse from them in memory. On this hosted page, frames
+      <strong>transit a Cloudflare relay</strong> on their way to the server;
+      the relay forwards them in memory and does not store them.</li>
+      <li>Frames are <strong>not stored</strong>: no video or images are saved
+      on the relay, on the server, or in this browser. Only the derived
+      numbers (breathing rate, pulse) come back to this page.</li>
+      <li>Your API key is sent to the server once to start the session, held
+      in server memory only, and forgotten when you stop or disconnect.</li>
+      <li>SDK telemetry (session summaries, no frames or vitals) is off unless
+      you opt in below.</li>
+      <li>You can stop at any time; stopping closes the camera immediately.</li>
+    </ul>
+    <label><input type="checkbox" id="consent"> I understand and consent to camera
+      frames being sent to the server for live measurement.</label>
+    <label><input type="checkbox" id="telemetry"> Opt in to SmartSpectra SDK
+      telemetry (optional).</label>
+    <label><input type="checkbox" id="blinkPause"> Enable double-blink to
+      pause/resume (experimental).</label>
+    <div class="row">
+      <input type="password" id="apiKey" placeholder="Presage API key" autocomplete="off">
+      <input type="password" id="accessToken" placeholder="Access token (if required)" autocomplete="off">
+    </div>
+    <div class="row">
+      <button id="start" disabled>Start journey</button>
+      <button id="pause" disabled>Pause</button>
+      <button id="stop" disabled>Stop</button>
+    </div>
+    <p id="signal" class="signal">Camera off.</p>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section class="stage card">
+    <div class="previewWrap">
+      <video id="preview" autoplay playsinline muted></video>
+      <div id="orbTrack"><div id="orb"></div><div id="gate1" class="gate"></div>
+      <div id="gate2" class="gate"></div></div>
+    </div>
+    <div class="hud">
+      <div>Level<br><strong id="hudLevel">—</strong></div>
+      <div>Calm band<br><strong id="hudBand">—</strong></div>
+      <div>Breathing<br><strong id="hudRate">—</strong></div>
+      <div>Pulse<br><strong id="hudPulse">—</strong></div>
+      <div>Progress<br><strong id="hudProgress">0%</strong></div>
+      <div>Score<br><strong id="hudScore">0</strong></div>
+    </div>
+    <p id="message" class="message">Press Start when you are ready.</p>
+    <p id="stats" class="stats"></p>
+  </section>
+</main>
+<script src="/game.js"></script>
+<script src="/client.js"></script>
+</body>
+</html>

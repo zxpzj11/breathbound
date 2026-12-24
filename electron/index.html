@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:;">
+<title>Breathbound — a breathing-powered focus game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🌬️ Breathbound</h1>
+  <p class="tagline">Sail the light-orb through three sky gates with slow, steady breathing.
+  A 2-minute focus reset for people who sit at a desk all day.</p>
+  <p id="mode-banner" class="mode-banner" hidden></p>
+</header>
+
+<main>
+  <section id="consent" aria-labelledby="consent-title">
+    <h2 id="consent-title">Before the camera turns on</h2>
+    <ul class="consent-list">
+      <li><strong>Camera:</strong> only after you tick the box below and press Start.
+        Your OS camera indicator will show while it is on. Press Stop any time.</li>
+      <li><strong>What is measured:</strong> breathing rate + chest movement, pulse rate,
+        and blink detection (only if you enable hands-free pause), via the
+        Presage SmartSpectra SDK on this device.</li>
+      <li><strong>Video is never recorded or stored</strong> by Breathbound.
+        Session summaries stay in memory unless you save them; one button deletes
+        all local data, including a saved API key.</li>
+      <li><strong>Network:</strong> the SDK authenticates your API key with Presage.
+        SDK telemetry is <strong>off by default</strong> here; opt in below only if you want
+        to send Presage aggregate session diagnostics (no video, no measured vitals,
+        per Presage docs).</li>
+      <li><strong>Not a medical device.</strong> Breathbound is a game and general-wellness
+        tool. It does not diagnose, treat, or monitor any condition. If breathing
+        exercises make you dizzy or uncomfortable, stop and breathe normally.</li>
+    </ul>
+    <label class="check"><input type="checkbox" id="consent-check">
+      I understand and consent to camera-based breathing/pulse measurement for this session.</label>
+    <label class="check"><input type="checkbox" id="telemetry-check">
+      Optional: enable SmartSpectra SDK telemetry (aggregate diagnostics to Presage).</label>
+    <label class="check"><input type="checkbox" id="blink-check">
+      Optional: hands-free pause — deliberate double-blink pauses/resumes (experimental;
+      keyboard and buttons always work).</label>
+    <label class="check"><input type="checkbox" id="large-text-check">
+      Large text</label>
+
+    <div class="key-row">
+      <label for="api-key">Presage API key</label>
+      <input type="password" id="api-key" autocomplete="off" spellcheck="false"
+             placeholder="Paste key, or set SMARTSPECTRA_API_KEY in your shell">
+      <button id="save-key" type="button">Save key locally</button>
+      <button id="get-key" type="button">Get a free key</button>
+    </div>
+    <p id="key-status" class="hint" role="status"></p>
+  </section>
+
+  <section id="stage" aria-label="Game">
+    <div class="stage-grid">
+      <div class="preview-box">
+        <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+        <p id="signal-quality" class="signal" role="status">Camera off</p>
+      </div>
+      <div class="game-box">
+        <canvas id="game-canvas" width="640" height="360" aria-label="Breathbound game scene"></canvas>
+        <div class="hud" aria-live="polite">
+          <div><span class="hud-label">Breathing</span><strong id="hud-rate">—</strong><span> br/min</span></div>
+          <div><span class="hud-label">Pulse</span><strong id="hud-pulse">—</strong><span> bpm</span></div>
+          <div><span class="hud-label">Gate</span><strong id="hud-level">1 / 3</strong></div>
+          <div><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+        </div>
+        <progress id="journey" max="100" value="0" aria-label="Journey progress"></progress>
+        <p id="game-message" role="status">Tick consent, add your API key, then press Start.</p>
+        <p id="error-box" class="error" role="alert" hidden></p>
+        <div class="controls">
+          <button id="btn-start" type="button" disabled>▶ Start journey</button>
+          <button id="btn-pause" type="button" disabled>⏸ Pause (Space)</button>
+          <button id="btn-stop" type="button" disabled>⏹ Stop camera</button>
+          <button id="btn-reset" type="button">↺ Reset</button>
+          <button id="btn-demo" type="button">Demo mode (simulated signals, not for judging)</button>
+        </div>
+        <p id="summary" class="hint" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How to play</h2>
+    <ol>
+      <li>Sit facing the camera, chest visible, decent light. The signal line tells you what to fix.</li>
+      <li>Keep your breathing rate inside the calm band shown for each gate
+        (Gate 1: 6–12, Gate 2: 5.5–11, Gate 3: 5–10 breaths/min — game targets, not medical advice).</li>
+      <li>Steady breathing moves the orb and scores. Breathing much faster raises storm winds.
+        Losing the signal pauses progress — no penalty.</li>
+      <li>Finish all three gates for a roughly 2-minute reset. Stop any time; there is no fail state.</li>
+    </ol>
+    <h3>Accessibility</h3>
+    <ul>
+      <li>Large text toggle, high-contrast UI, full keyboard control (Tab + Space to pause).</li>
+      <li>Optional hands-free double-blink pause; no precise mouse control needed during play.</li>
+      <li>Status and guidance are text, not color-only. Reduced-motion OS setting calms the scene.</li>
+    </ul>
+    <button id="btn-delete-data" type="button" class="danger">Delete my local data (saved key + settings)</button>
+  </section>
+</main>
+
+<footer>
+  <p>Built with the Presage SmartSpectra SDK for the DEV Presage SmartSpectra SDK Challenge (Round Two).
+  General wellness / entertainment only — not FDA-cleared, not a medical device.</p>
+</footer>
+<script src="dist/renderer.bundle.js"></script>
+</body>
+</html>

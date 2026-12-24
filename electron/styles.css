@@ -1,0 +1,32 @@
+:root{--bg:#0b1020;--panel:#141b33;--text:#f4f7ff;--muted:#b9c4e4;--accent:#5eead4;--accent2:#fbbf24;--danger:#f87171;--border:#2b3763}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+body.large-text{font-size:20px}
+header,main,footer{max-width:1120px;margin:0 auto}
+h1{margin:0;font-size:2.2rem}
+.tagline{color:var(--muted);max-width:760px}
+.mode-banner{background:#713f12;color:#fde68a;border:1px solid var(--accent2);padding:10px 14px;border-radius:10px;font-weight:700}
+section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin:18px 0}
+.consent-list li{margin:8px 0}
+.check{display:block;margin:12px 0;cursor:pointer}
+.check input{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.key-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.key-row input{flex:1;min-width:280px;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0b1020;color:var(--text);font-size:1rem}
+button{background:var(--accent);color:#04201a;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+button.danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger)}
+.hint{color:var(--muted)}
+.stage-grid{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:900px){.stage-grid{grid-template-columns:1fr}}
+.preview-box video{width:100%;aspect-ratio:4/3;background:#000;border-radius:12px;object-fit:cover;transform:scaleX(-1)}
+.signal{font-weight:700;color:var(--accent2)}
+.signal.ok{color:var(--accent)}
+#game-canvas{width:100%;height:auto;background:linear-gradient(#172554,#0f766e);border-radius:12px}
+.hud{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0;font-size:1.05rem}
+.hud-label{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.hud strong{font-size:1.6rem}
+progress{width:100%;height:18px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.error{background:#450a0a;color:#fecaca;border:1px solid var(--danger);padding:12px;border-radius:10px}
+footer{color:var(--muted);font-size:.92rem}
